@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">yt-dropper Android</string>
+
+    <!-- 通知 -->
+    <string name="notification_channel_progress">ダウンロードの進捗</string>
+    <string name="notification_channel_progress_description">ダウンロード中に常駐する通知です</string>
+    <string name="notification_channel_completed">ダウンロードの完了</string>
+    <string name="notification_channel_completed_description">ダウンロードの完了・失敗をお知らせします</string>
+    <string name="notification_preparing">準備しています…</string>
+    <string name="notification_downloading_count">%1$d 件をダウンロード中</string>
+    <string name="notification_progress_percent">%1$d%%</string>
+    <string name="notification_completed">ダウンロードが完了しました</string>
+    <string name="notification_failed">ダウンロードに失敗しました</string>
+    <string name="action_cancel_all">すべて中断</string>
+
+    <!-- 更新 -->
+    <string name="notification_channel_updates">更新のお知らせ</string>
+    <string name="notification_channel_updates_description">yt-dlp とアプリ本体の更新をお知らせします</string>
+    <string name="notification_app_update_available">アプリの新しいバージョンがあります</string>
+    <string name="notification_app_update_version">バージョン %1$s が利用できます</string>
+    <string name="notification_ytdlp_updated">yt-dlp を更新しました</string>
+</resources>
