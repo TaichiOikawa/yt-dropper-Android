@@ -73,6 +73,8 @@
 - 画質は yt-dropper と同じく、選んだフォーマット ID をそのまま `-f {id}+bestaudio/best` に渡す。
   そのため `toVideoItem` は画質ごとの候補として映像のみのフォーマットを優先する
   (音声入りの progressive を選ぶと音声トラックが二重になる)。
+- 予想ファイルサイズは `filesize` → `filesize_approx` → `tbr` (無ければ `abr`) × 再生時間 の順で求める。
+  YouTube の映像のみフォーマットは前 2 つが両方欠けることがあり、そのままだと MP4 の表示が N/A になる。
 - 新しい設定を足すときは `AppSettings` / `Keys` / `settings` マッピング /
   setter の 4 箇所を更新する。
 

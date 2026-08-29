@@ -208,11 +208,11 @@ internal fun VideoInfo.toVideoItem(requestedUrl: String): VideoItem {
         }
     }
 
-    val audioSizeKb = bestAudio?.sizeKb()
+    val audioSizeKb = bestAudio?.sizeKb(duration)
 
     val options = bestByHeight.values
         .map { format ->
-            val videoSizeKb = format.sizeKb()
+            val videoSizeKb = format.sizeKb(duration)
             VideoFormatOption(
                 id = format.formatId.orEmpty(),
                 label = "${format.height}p",
@@ -248,11 +248,18 @@ private val VideoFormat.isVideoOnly: Boolean get() = acodec == null || acodec ==
 private fun VideoFormat.isBetterVideoThan(other: VideoFormat): Boolean =
     if (isVideoOnly != other.isVideoOnly) isVideoOnly else tbr > other.tbr
 
-private fun VideoFormat.sizeKb(): Double? {
+private fun VideoFormat.sizeKb(durationSeconds: Int): Double? {
     val bytes = when {
         fileSize > 0 -> fileSize
         fileSizeApproximate > 0 -> fileSizeApproximate
-        else -> return null
+        // どちらも無いフォーマットがある (YouTube の映像のみ DASH など)。
+        // yt-dlp が `~ 12.34MiB` と出すときと同じくビットレートから見積もる。
+        // tbr / abr の単位は kbit/s (K = 1000) なので 1 秒あたり 125 バイト。
+        else -> {
+            val bitrateKbps = if (tbr > 0) tbr else abr
+            if (bitrateKbps <= 0 || durationSeconds <= 0) return null
+            bitrateKbps.toLong() * durationSeconds * 125L
+        }
     }
     return bytes / 1024.0
 }
